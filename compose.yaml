@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:18
-    container_name: cont_deliver_clube
+    container_name: cont_login_system
     restart: unless-stopped
     env_file:
       - .env
@@ -11,11 +11,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       TZ: America/Sao_Paulo
     ports:
-      - "127.0.0.1:5000:5432"
+      - "127.0.0.1:6000:5432"
     volumes:
-      - vol_deliver_clube:/var/lib/postgresql
+      - vol_login_system:/var/lib/postgresql
     networks:
-      - net_deliver_clube
+      - net_login_system
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -36,7 +36,7 @@ services:
 #   build:
 #     context: .
 #     dockerfile: Dockerfile
-#   container_name: app_deliver_clube
+#   container_name: app_login_system
 #   restart: unless-stopped
 #   env_file:
 #     - .env
@@ -49,7 +49,7 @@ services:
 #     db:
 #       condition: service_healthy
 #   networks:
-#     - net_deliver_clube
+#     - net_login_system
 #   logging:
 #     driver: "json-file"
 #     options:
@@ -57,8 +57,8 @@ services:
 #       max-file: "3"
 
 volumes:
-  vol_deliver_clube:
+  vol_login_system:
 
 networks:
-  net_deliver_clube:
+  net_login_system:
     driver: bridge

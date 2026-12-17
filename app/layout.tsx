@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Delivery Pizzaria",
+  title: "login-system",
   description: "Aplicativo para delivery",
 };
 
