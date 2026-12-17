@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "./drizzle";
-import * as schema from "../../app/db/schema";
+import { db } from "@/lib/drizzle";
+import * as schema from "@/app/db/schema";
 import { nextCookies } from "better-auth/next-js";
 
 export const auth = betterAuth({
@@ -15,14 +15,14 @@ export const auth = betterAuth({
     },
   }),
   // Authentication method using email and password
-  emailAndPassword: { 
-    enabled: true, 
-  }, 
-  socialProviders: { 
-    github: { 
-      clientId: process.env.GITHUB_CLIENT_ID as string, 
-      clientSecret: process.env.GITHUB_CLIENT_SECRET as string, 
-    }, 
-  }, 
+  emailAndPassword: {
+    enabled: true,
+  },
+  socialProviders: {
+    github: {
+      clientId: process.env.GITHUB_CLIENT_ID as string,
+      clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
+    },
+  },
   plugins: [nextCookies()],
 });

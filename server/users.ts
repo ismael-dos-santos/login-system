@@ -1,6 +1,6 @@
 "use server"
 
-import { auth } from "@/../lib/auth";
+import { auth } from "@/lib/auth";
 
 export const signIn = async () => {
     await auth.api.signInEmail({
